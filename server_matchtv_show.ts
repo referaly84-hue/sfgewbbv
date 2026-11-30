@@ -657,8 +657,6 @@ export function createMatchTvController(ctx: MatchTvShowContext) {
   function stripExpertPortraitForPublic<T extends Record<string, any>>(ex: T): T {
     return {
       ...ex,
-      avatarUrl: "",
-      initials: "",
       specialty: "",
       speechStyle: "",
       bio: "",
@@ -3186,9 +3184,9 @@ ${JSON.stringify(s.contextObj)}`
             id: c.id,
             name: prof?.name || c.name,
             shortName: prof?.shortName || c.shortName,
-            avatarUrl: isAdmin ? (prof ? prof.avatarUrl : (c.avatarUrl || "")) : "",
+            avatarUrl: prof ? prof.avatarUrl : (c.avatarUrl || ""),
             accent: prof?.accent || c.accent || "#1b5c3f",
-            initials: isAdmin ? (prof?.initials || c.initials || "ТВ") : "",
+            initials: prof?.initials || c.initials || "ТВ",
             poolKind: prof?.poolKind || c.poolKind,
           };
         }),
@@ -3201,7 +3199,7 @@ ${JSON.stringify(s.contextObj)}`
             ...row,
             expertName: prof?.name || row.expertName,
             accent: prof?.accent || row.accent,
-            avatarUrl: isAdmin ? (prof ? prof.avatarUrl : (row.avatarUrl || "")) : "",
+            avatarUrl: prof ? prof.avatarUrl : (row.avatarUrl || ""),
           };
         })
         .sort(

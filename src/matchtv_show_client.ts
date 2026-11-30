@@ -877,8 +877,8 @@ async function renderMatchTvPage(appEl: HTMLElement) {
                     <div class="tv-issue-foot">
                       ${castProfiles.length ? `
                         <div class="tv-issue-avatars" title="${e(castProfiles.map((c) => c.name).join(", "))}">
-                          ${isAdmin ? castProfiles.map((cp: any) => renderPortraitHtml(e, cp, "xs")).join("") : ""}
-                          ${vetNote ? `<span class="small muted" ${isAdmin ? 'style="margin-left:4px"' : ""}>${e(vetNote)}</span>` : ""}
+                          ${castProfiles.map((cp: any) => renderPortraitHtml(e, cp, "xs")).join("")}
+                          ${vetNote ? `<span class="small muted" style="margin-left:4px">${e(vetNote)}</span>` : ""}
                         </div>
                       ` : ""}
                       <span class="tv-issue-open-link">Читать репортаж →</span>
@@ -906,7 +906,7 @@ async function renderMatchTvPage(appEl: HTMLElement) {
                     : "Постоянный участник студии";
               return `
                 <article class="tv-roster-card">
-                  ${isAdmin ? renderPortraitHtml(e, ex, "lg") : ""}
+                  ${renderPortraitHtml(e, ex, "lg")}
                   <div style="min-width:0;flex:1">
                     <h3 class="tv-roster-name">${e(ex.name)}</h3>
                     <div class="tv-roster-pool">${e(poolNote)}</div>
@@ -936,12 +936,12 @@ async function renderMatchTvPage(appEl: HTMLElement) {
                       <tr>
                         <td>
                           <div class="row" style="gap:8px;align-items:center">
-                            ${isAdmin ? renderPortraitHtml(e, {
+                            ${renderPortraitHtml(e, {
                               id: row.expertId,
                               name: row.expertName,
                               avatarUrl: prof.avatarUrl !== undefined ? prof.avatarUrl : row.avatarUrl,
                               accent: row.accent || prof.accent,
-                            }, "xs") : ""}
+                            }, "xs")}
                             <b>${e(row.expertName)}</b>
                           </div>
                         </td>
@@ -976,7 +976,7 @@ async function renderMatchTvPage(appEl: HTMLElement) {
         ? {
             ...cat,
             ...c,
-            avatarUrl: isAdmin ? (cat.avatarUrl !== undefined ? cat.avatarUrl : c.avatarUrl) : "",
+            avatarUrl: cat.avatarUrl !== undefined ? cat.avatarUrl : c.avatarUrl,
           }
         : c;
     });
@@ -1028,13 +1028,13 @@ async function renderMatchTvPage(appEl: HTMLElement) {
       return `
         ${chapterHead}
         <article class="tv-turn">
-          ${isAdmin ? renderPortraitHtml(e, {
+          ${renderPortraitHtml(e, {
             id: ln.speakerId,
             name: ln.speakerName,
             avatarUrl: spProf.avatarUrl,
             accent: ln.accent || spProf.accent,
             initials: spProf.initials,
-          }, "sm") : ""}
+          }, "sm")}
           <div class="tv-turn-body-col">
             <div class="tv-turn-header">
               <span class="tv-turn-author">${e(ln.speakerName)}</span>
@@ -1117,12 +1117,12 @@ async function renderMatchTvPage(appEl: HTMLElement) {
                     <div style="padding:14px;background:var(--soft);border:1px solid var(--line);border-radius:10px">
                       <div class="row sp" style="gap:8px;margin-bottom:10px">
                         <div class="row" style="gap:8px;align-items:center">
-                          ${isAdmin ? renderPortraitHtml(e, {
+                          ${renderPortraitHtml(e, {
                             id: p.expertId,
                             name: p.expertName,
                             avatarUrl: prof.avatarUrl,
                             accent: p.expertAccent || prof.accent,
-                          }, "xs") : ""}
+                          }, "xs")}
                           <b>${e(p.expertName)}</b>
                         </div>
                         <span class="small" style="font-weight:600;color:${statusColor}">${statusLabel}</span>
@@ -1228,7 +1228,7 @@ async function renderMatchTvPage(appEl: HTMLElement) {
               const on = speakerFilter === ex.id;
               return `
                 <button type="button" class="tv-speaker-chip ${on ? "on" : ""}" data-speaker="${e(ex.id)}" title="Показать слова эксперта: ${e(ex.name)}">
-                  ${isAdmin ? renderPortraitHtml(e, ex, "xs") : ""}
+                  ${renderPortraitHtml(e, ex, "xs")}
                   <div style="min-width:0">
                     <div style="font-weight:700;font-size:12.5px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${e(ex.name)}</div>
                     <div style="font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${e(expertRoleHint(ex))}</div>
